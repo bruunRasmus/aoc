@@ -56,10 +56,10 @@ while lo<=hi:
         if G[u]['val'] == "=":
             #b independent of humn, a decreasing in humn 
             if a<b:
-                hi = mid
+                hi = mid - 1
             else:
-                lo = mid
+                lo = mid + 1
             G[u]['val'] = a == b
     if G["root"]["val"]:
         print(mid)
-        break
+        
