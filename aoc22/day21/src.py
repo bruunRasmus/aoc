@@ -62,4 +62,3 @@ while lo<=hi:
             G[u]['val'] = a == b
     if G["root"]["val"]:
         print(mid)
-        
