@@ -1,22 +1,32 @@
-instructions =  open("input.txt").read().strip().splitlines()
+from copy import deepcopy
+instructions_ =  open("input.txt").read().strip().splitlines()
+instructions_ = [[x for x in l.split()] for l in instructions_ ]
 
-value = i = 0
-seen = set()
 
-while True:
-    if i in seen:
-        break
-    seen.add(i)
-    ins,v = instructions[i].split()
+for ins in range(len(instructions_)):
+    if instructions_[ins] == "acc":
+        continue
+    instructions = deepcopy(instructions_)
+    instructions[ins][0] = "jmp" if instructions[ins][0] == "nop" else "nop"
     
-    v = int(v[1:]) if v[0] == "+" else -int(v[1:])
+    value = i = 0
+    seen = set()
 
-    if ins == "acc":
-        value += v
-        i+=1
-    if ins == "jmp":
-        i+= v
-    if ins == "nop":
-        i+= 1
+    while True:
+        if i in seen:
+            break
+        if i >=len(instructions):
+            print("ANS2:",value)
+            break
+        seen.add(i)
 
-print(value)
+        ins,v = instructions[i]
+        v = int(v)
+
+        if ins == "acc":
+            value += v
+            i+=1
+        if ins == "jmp":
+            i+= v
+        if ins == "nop":
+            i+= 1
