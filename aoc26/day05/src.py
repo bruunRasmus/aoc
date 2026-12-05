@@ -4,24 +4,18 @@ lines = lines.split("\n")
 B = [x.strip()[:-1] for x in lines[0].split("[")[1:]]
 
 def press(state,button,part = 1):
-    if len(button) == 1:
-        new_state = state + button
-    if button[0] == "*":
-        new_state = str(int(state)*int(button[1]))
-    if button[0] == "/":
-        new_state = str(int(state)//int(button[1]))
+    if len(button) == 1: new_state = state + button
+    if button[0] == "*": new_state = str(int(state)*int(button[1]))
+    if button[0] == "/": new_state = str(int(state)//int(button[1]))
+    if button == "bksp": new_state = state[:-1]
+    if button == "oct":  new_state = oct(int(state))[2:]
     if button[1:3] == "->":
         if state == "0":
             new_state = state.replace(button[0],button[-1])
         else:
             new_state = state[1:].replace(button[0],button[-1])
-
-    if button == "bksp":
-        new_state = state[:-1]
-    if button == "oct":
-        new_state = oct(int(state))[2:]
         
-    if new_state == "" or new_state[0] != "0":
+    if not(new_state.startswith("0")):
         new_state = "0"+new_state
 
     if part == 2 and len(new_state)>5:
