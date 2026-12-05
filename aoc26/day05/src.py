@@ -27,7 +27,7 @@ while Q:
             Q.append((new_state,i+1))
             seen.add(new_state)
             if i <3:
-                ans1 += int(new_state)
-            ans2+=int(new_state)
+                ans1 += new_state
+            ans2+=new_state
 
 print(ans1,ans2)
