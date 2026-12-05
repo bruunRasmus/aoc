@@ -1,3 +1,4 @@
+from collections import deque
 lines = open("input.txt",'r').read().strip()
 lines = lines.split("\n")
 
@@ -24,29 +25,18 @@ def press(state,button,part = 1):
     return new_state
 
 
-seen1 = set()
-def solve1(state,i):
-    if i > 3:
-        return
-    else:
-        seen1.add(int(state))
-        for b in B:
-            solve1(press(state,b),i+1)
-    return sum(seen1)
+Q = deque([("0",0)])
+seen =  set()
+ans1 = ans2 = 0
+while Q:
+    state,i = Q.popleft()
+    for b in B:
+        new_state = press(state,b,part=2)
+        if new_state not in seen:
+            Q.append((new_state,i+1))
+            seen.add(new_state)
+            if i <3:
+                ans1 += int(new_state)
+            ans2+=int(new_state)
 
-print(solve1("0",0))
-new = set(["0"])
-seen2 =  set()
-while new:
-    new_new = set()
-    for state in new:
-        for b in B:
-            new_state = press(state,b,part=2)
-            if new_state not in seen2:
-                new_new.add(new_state)
-                seen2.add(new_state)
-    new = new_new
-print(sum(map(int,seen2)))
-
-
-
+print(ans1,ans2)
