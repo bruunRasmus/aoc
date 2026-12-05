@@ -1,5 +1,5 @@
 from collections import deque
-lines = open("test.txt",'r').read().strip()
+lines = open("input.txt",'r').read().strip()
 lines = lines.split("\n")
 
 B = [x.strip()[:-1] for x in lines[0].split("[")[1:]]
